@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#14213d"><title>Pre-Trained Model Decision Matrix | Sagar S. Alande</title><meta name="description" content="A decision matrix comparing nine pre-trained models across language, vision, and tabular data on size, accuracy, speed, interpretability, ease of integration, and energy use.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#14213d}body{background:#14213d;font-family:Inter,'Helvetica Neue',Arial,sans-serif;color:#1b2333}.igx-page{width:2560px;background:#f4f6fa;margin:0 auto;transform-origin:top left}.ig-bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(20,33,61,.94);backdrop-filter:blur(8px);border-bottom:1px solid #2f4370;font-size:14px;font-family:Inter,Arial,sans-serif}.ig-bar a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid #2f4370;background:#1f2f52;font-weight:600}.ig-bar a:hover{background:#2a3d66}.ig-bar span{color:#c9d3e6}.igx-fit{overflow:hidden}
+.disp{font-family:'Inter Display',Inter,sans-serif}
+header{background:#14213d;color:#fff;padding:70px 90px 60px;display:grid;grid-template-columns:1.6fr 1fr;gap:60px;align-items:center}
+header h1{font-size:96px;line-height:1.02;font-weight:800;letter-spacing:-1.5px}
+header p.sub{font-size:34px;color:#c9d3e6;margin-top:24px;line-height:1.35;max-width:1400px}
+.legendbox{background:#1f2f52;border-radius:24px;padding:36px 40px}
+.legendbox h3{font-size:26px;text-transform:uppercase;letter-spacing:2px;color:#9fb3d9;margin-bottom:22px}
+.lg{display:flex;align-items:center;gap:18px;font-size:28px;margin:14px 0}
+.dot{width:30px;height:30px;border-radius:50%;flex:none}
+main{padding:60px 90px 40px}
+.sec{margin-bottom:56px}
+.sech{display:flex;align-items:center;gap:22px;margin-bottom:28px}
+.num{width:64px;height:64px;border-radius:50%;background:#14213d;color:#fff;font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.sech h2{font-size:52px;font-weight:800;letter-spacing:-.5px}
+.sech span{font-size:28px;color:#5a6478;margin-left:8px}
+.domains{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.dom{background:#fff;border-radius:24px;padding:36px 40px;border-top:14px solid}
+.dom h3{font-size:38px;font-weight:800;margin-bottom:10px}
+.dom .q{font-size:27px;color:#4a5468;line-height:1.4}
+.dom .stat{display:flex;gap:28px;margin-top:22px}
+.dom .stat div{flex:1;background:#f4f6fa;border-radius:16px;padding:18px 20px}
+.dom .stat b{display:block;font-size:44px;font-weight:800}
+.dom .stat small{font-size:22px;color:#5a6478;line-height:1.3;display:block;margin-top:4px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:24px;overflow:hidden;font-size:25px}
+th{background:#14213d;color:#fff;text-align:left;padding:24px 22px;font-size:25px;font-weight:700;vertical-align:bottom}
+th small{display:block;font-weight:500;color:#9fb3d9;font-size:20px;margin-top:4px}
+td{padding:20px 22px;border-bottom:2px solid #e6eaf2;vertical-align:top;line-height:1.3}
+tr.grp td{background:#eef1f7;font-weight:800;font-size:26px;padding:14px 22px;letter-spacing:1px;text-transform:uppercase}
+td.m b{font-size:29px;display:block}
+td.m small{color:#5a6478;font-size:21px}
+.chip{display:inline-block;font-weight:800;font-size:21px;padding:6px 16px;border-radius:999px;margin-bottom:8px;letter-spacing:.3px}
+.g{background:#d9f2e3;color:#13693a}.a{background:#fdefd2;color:#8a5a00}.r{background:#fbdcdc;color:#a12727}
+.val{display:block;font-size:23px;color:#1b2333}
+.val i{font-style:normal;color:#5a6478;font-size:20px}
+td.best{font-size:23px;color:#1b2333}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.card{background:#fff;border-radius:24px;padding:34px 38px}
+.card h3{font-size:32px;font-weight:800;margin-bottom:6px}
+.card .cap{font-size:22px;color:#5a6478;margin-bottom:24px;line-height:1.35}
+.bar{display:grid;grid-template-columns:230px 1fr 150px;align-items:center;gap:14px;margin:12px 0;font-size:23px}
+.bar .t{height:34px;border-radius:8px}
+.bar .v{font-weight:800;text-align:right}
+.pair{margin-bottom:20px}
+.pair .lab{font-size:22px;font-weight:700;color:#4a5468;margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+.guide{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.gq{background:#fff;border-radius:22px;padding:30px 30px 28px;border-left:12px solid;display:flex;flex-direction:column}
+.gq .ask{font-size:26px;color:#4a5468;line-height:1.35;flex:1}
+.gq .arrow{font-size:40px;color:#9aa4b8;margin:10px 0 6px}
+.gq .pick{font-size:33px;font-weight:800}
+.gq .why{font-size:22px;color:#5a6478;margin-top:6px;line-height:1.35}
+.take{background:#14213d;color:#fff;border-radius:24px;padding:44px 50px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px}
+.take h4{font-size:32px;font-weight:800;margin-bottom:12px;color:#ffd27a}
+.take p{font-size:26px;line-height:1.42;color:#dfe6f3}
+footer{padding:20px 90px 60px;font-size:20px;color:#5a6478;line-height:1.5}
+footer b{color:#1b2333}
+.ic{display:inline-block;vertical-align:middle;flex:none}.dom h3{display:flex;align-items:center;gap:16px}th .hi{display:flex;align-items:center;gap:10px}.gq .icn{margin-bottom:14px}.take h4{display:flex;align-items:center;gap:14px}.grp td .ic{margin-right:12px;vertical-align:-6px}th.addl{padding-bottom:18px}.subh{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:14px;font-size:22px}.subh .hi{font-weight:600}td{width:auto}</style></head><body>
+<nav class="ig-bar" aria-label="Infographic">
+ <a href="model-matrix.html">&larr; Back to the deep dive</a>
+ <span>Pinch or zoom to read details</span>
+ <a href="assets/projects/model-matrix.pdf" download>Download PDF</a>
+ <a href="artifacts.html">All artifacts</a>
+</nav>
+<div class="igx-fit"><div class="igx-page">
+<header>
+ <div>
+  <h1 class="disp">Choosing the Right Pre-Trained Model</h1>
+  <p class="sub">A decision matrix comparing nine models across language, vision, and tabular data on size, accuracy, and speed, plus interpretability, ease of integration, and energy use.</p>
+ </div>
+ <div class="legendbox">
+  <h3>How to read the matrix</h3>
+  <div class="lg"><span class="chip g" style="font-size:24px">&#10003;</span><b>Green</b>&nbsp;strong for its domain</div>
+  <div class="lg"><span class="chip a" style="font-size:24px">&#9888;</span><b>Amber</b>&nbsp;acceptable trade-off</div>
+  <div class="lg"><span class="chip r" style="font-size:24px">&#10005;</span><b>Red</b>&nbsp;main cost or weakness</div>
+  <div class="lg" style="font-size:24px;color:#c9d3e6;margin-top:22px">Accuracy is rated only against models in the same domain, because GLUE, ImageNet, and ROC-AUC measure different things.</div>
+ </div>
+</header>
+<main>
+<section class="sec">
+ <div class="sech"><div class="num">1</div><h2>Three Domains, Three Different Questions</h2></div>
+ <div class="domains">
+  <div class="dom" style="border-color:#6a4fc9"><h3 style="color:#6a4fc9"><svg class="ic" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#6a4fc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Language &amp; Generative AI</h3>
+   <p class="q">Can it understand or generate text well enough, and can we afford to run it?</p>
+   <div class="stat"><div><b>8B</b><small>parameters in Llama 3.1 8B</small></div><div><b>66M</b><small>parameters in DistilBERT</small></div></div></div>
+  <div class="dom" style="border-color:#13878f"><h3 style="color:#13878f"><svg class="ic" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#13878f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Computer Vision</h3>
+   <p class="q">How much accuracy do we gain for each extra millisecond and megabyte?</p>
+   <div class="stat"><div><b>+13.0 pts</b><small>top-1 gain from MobileNetV2 to EfficientNet-B7</small></div><div><b>61&times;</b><small>slower on CPU for that gain</small></div></div></div>
+  <div class="dom" style="border-color:#c7791a"><h3 style="color:#c7791a"><svg class="ic" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#c7791a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/></svg>Tabular Data</h3>
+   <p class="q">Which model is fast, small, and easy to explain to an auditor?</p>
+   <div class="stat"><div><b>0.008</b><small>AUC spread across all three tree models</small></div><div><b>17&times;</b><small>larger file for Random Forest than XGBoost</small></div></div></div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="sech"><div class="num">2</div><h2>Decision Matrix</h2><span>size, accuracy, and speed, plus interpretability, integration, and energy</span></div>
+ <table>
+  <tr><th style="width:13%">Model</th><th style="width:14%"><span class="hi"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z"/><path d="M3.5 7.2L12 12l8.5-4.8M12 12v9.5"/></svg>Model Size</span><small>parameters and memory</small></th><th style="width:15%"><span class="hi"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Accuracy</span><small>benchmark, rated within domain</small></th><th style="width:15%"><span class="hi"><svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>Speed</span><small>latency or throughput</small></th><th colspan="3" class="addl" style="width:43%"><span class="hi" style="color:#ffd27a">Additional Considerations</span><div class="subh"><span class="hi"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg>Interpretability</span><span class="hi"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>Ease of Integration</span><span class="hi"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/></svg>Energy and Hardware</span></div></th></tr>
+  <tr class="grp"><td colspan="7" style="color:#6a4fc9"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6a4fc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Language and Generative AI</td></tr>
+  <tr><td class="m"><b>Llama 3.1 8B</b><small>Meta, open weights. Only generative model here.</small></td><td><span class="chip r">&#10005; Large</span><span class="val">8B parameters<br><i>16 GB at FP16, 4 GB at INT4</i></span></td><td><span class="chip a">&#9888; Good</span><span class="val">MMLU 66.7 (5-shot)<br><i>general knowledge test, not comparable to GLUE</i></span></td><td><span class="chip a">&#9888; Moderate</span><span class="val">214.6 tokens/s, 10.3 ms to first token<br><i>one H100 GPU, one user</i></span></td><td><span class="chip r">&#10005; Low</span><span class="val">reasoning spread across billions of weights</span></td><td><span class="chip a">&#9888; Moderate</span><span class="val">Hugging Face or NIM, but needs a GPU serving stack and license terms</span></td><td><span class="chip r">&#10005; High</span><span class="val">data-center GPU for real-time use</span></td></tr>
+  <tr><td class="m"><b>BERT-base</b><small>Google. Fine-tuned classification and search.</small></td><td><span class="chip a">&#9888; Medium</span><span class="val">110M parameters<br><i>about 440 MB at FP32</i></span></td><td><span class="chip g">&#10003; High</span><span class="val">GLUE 79.5</span></td><td><span class="chip a">&#9888; Moderate</span><span class="val">668 s for a full STS-B dev pass<br><i>CPU, batch size 1</i></span></td><td><span class="chip a">&#9888; Medium</span><span class="val">attention maps and probing are partial</span></td><td><span class="chip g">&#10003; Easy</span><span class="val">Hugging Face pipeline, one output layer to fine-tune</span></td><td><span class="chip a">&#9888; Moderate</span><span class="val">CPU works, GPU for high volume</span></td></tr>
+  <tr><td class="m"><b>DistilBERT</b><small>Hugging Face. Best value for text on CPU.</small></td><td><span class="chip g">&#10003; Small</span><span class="val">66M parameters<br><i>207 MB, 40% smaller than BERT</i></span></td><td><span class="chip g">&#10003; High</span><span class="val">GLUE 77.0<br><i>97% of BERT-base</i></span></td><td><span class="chip g">&#10003; Fast</span><span class="val">410 s for the same pass<br><i>39% less time than BERT</i></span></td><td><span class="chip a">&#9888; Medium</span><span class="val">same tools as BERT</span></td><td><span class="chip g">&#10003; Easy</span><span class="val">drop-in swap for BERT, same API</span></td><td><span class="chip g">&#10003; Low</span><span class="val">runs on CPU and mobile devices</span></td></tr>
+  <tr class="grp"><td colspan="7" style="color:#13878f"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#13878f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Computer Vision (ImageNet, Keras benchmark, batch of 32)</td></tr>
+  <tr><td class="m"><b>MobileNetV2</b><small>Google. Built for phones and edge devices.</small></td><td><span class="chip g">&#10003; Small</span><span class="val">3.5M parameters, 14 MB</span></td><td><span class="chip r">&#10005; Lower</span><span class="val">71.3% top-1</span></td><td><span class="chip g">&#10003; Fast</span><span class="val">25.9 ms CPU, 3.8 ms GPU</span></td><td><span class="chip a">&#9888; Medium</span><span class="val">saliency and Grad-CAM maps</span></td><td><span class="chip g">&#10003; Easy</span><span class="val">one line in Keras with ImageNet weights</span></td><td><span class="chip g">&#10003; Low</span><span class="val">least compute per image of the three</span></td></tr>
+  <tr><td class="m"><b>EfficientNet-B0</b><small>Google. Balanced default choice.</small></td><td><span class="chip g">&#10003; Small</span><span class="val">5.3M parameters, 29 MB</span></td><td><span class="chip a">&#9888; Good</span><span class="val">77.1% top-1<br><i>beats ResNet-50 (74.9%) with one fifth the parameters</i></span></td><td><span class="chip g">&#10003; Fast</span><span class="val">46.0 ms CPU, 4.9 ms GPU</span></td><td><span class="chip a">&#9888; Medium</span><span class="val">saliency and Grad-CAM maps</span></td><td><span class="chip g">&#10003; Easy</span><span class="val">one line in Keras with ImageNet weights</span></td><td><span class="chip g">&#10003; Low</span><span class="val">runs well on CPU and mobile</span></td></tr>
+  <tr><td class="m"><b>EfficientNet-B7</b><small>Google. Accuracy first, offline work.</small></td><td><span class="chip r">&#10005; Large</span><span class="val">66.7M parameters, 256 MB</span></td><td><span class="chip g">&#10003; High</span><span class="val">84.3% top-1</span></td><td><span class="chip r">&#10005; Slow</span><span class="val">1,578.9 ms CPU, 61.6 ms GPU</span></td><td><span class="chip a">&#9888; Medium</span><span class="val">saliency and Grad-CAM maps</span></td><td><span class="chip g">&#10003; Easy</span><span class="val">one line in Keras, but large input images</span></td><td><span class="chip r">&#10005; High</span><span class="val">GPU advised, 34&times; B0 CPU time</span></td></tr>
+  <tr class="grp"><td colspan="7" style="color:#c7791a"><svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c7791a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/></svg>Tabular Data (my benchmark, German Credit, 5-fold CV, one CPU thread)</td></tr>
+  <tr><td class="m"><b>XGBoost</b><small>Open source. Fastest and smallest here.</small></td><td><span class="chip g">&#10003; Small</span><span class="val">442 KB saved model<br><i>300 trees</i></span></td><td><span class="chip g">&#10003; High</span><span class="val">ROC-AUC 0.787 &plusmn; 0.024</span></td><td><span class="chip g">&#10003; Fast</span><span class="val">0.12 ms per applicant<br><i>470,209 rows/s in batch</i></span></td><td><span class="chip g">&#10003; High</span><span class="val">exact SHAP values per decision</span></td><td><span class="chip g">&#10003; Easy</span><span class="val">pip install, scikit-learn style API</span></td><td><span class="chip g">&#10003; Very low</span><span class="val">any CPU, no GPU needed</span></td></tr>
+  <tr><td class="m"><b>LightGBM</b><small>Microsoft. Built for very large data.</small></td><td><span class="chip g">&#10003; Small</span><span class="val">515 KB saved model</span></td><td><span class="chip g">&#10003; High</span><span class="val">ROC-AUC 0.779 &plusmn; 0.021</span></td><td><span class="chip g">&#10003; Fast</span><span class="val">0.28 ms per applicant<br><i>165,330 rows/s</i></span></td><td><span class="chip g">&#10003; High</span><span class="val">exact SHAP values per decision</span></td><td><span class="chip g">&#10003; Easy</span><span class="val">pip install, scikit-learn style API</span></td><td><span class="chip g">&#10003; Very low</span><span class="val">trains up to 20&times; faster on large data</span></td></tr>
+  <tr><td class="m"><b>Random Forest</b><small>scikit-learn. Simple and stable.</small></td><td><span class="chip r">&#10005; Larger</span><span class="val">7,449 KB saved model</span></td><td><span class="chip g">&#10003; High</span><span class="val">ROC-AUC 0.784 &plusmn; 0.034</span></td><td><span class="chip a">&#9888; Moderate</span><span class="val">9.98 ms per applicant<br><i>80,090 rows/s</i></span></td><td><span class="chip g">&#10003; High</span><span class="val">exact SHAP values per decision</span></td><td><span class="chip g">&#10003; Easy</span><span class="val">built into scikit-learn</span></td><td><span class="chip a">&#9888; Higher</span><span class="val">CPU only, but 17&times; the file and 83&times; the latency of XGBoost</span></td></tr>
+ </table>
+</section>
+
+<section class="sec">
+ <div class="sech"><div class="num">3</div><h2>The Trade-Off in Each Domain</h2><span>what each step up in accuracy costs</span></div>
+ <div class="charts">
+  <div class="card"><h3 style="color:#6a4fc9"><svg class="ic" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#6a4fc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg> Language: DistilBERT keeps 97% for 60% of the size</h3><p class="cap">GLUE score and parameters (Sanh et al., 2019)</p>
+   <div class="pair"><div class="lab">GLUE score</div>
+    <div class="bar"><span>BERT-base</span><div class="t" style="width:100%;background:#6a4fc9"></div><span class="v">79.5</span></div>
+    <div class="bar"><span>DistilBERT</span><div class="t" style="width:96.9%;background:#a796e3"></div><span class="v">77.0</span></div></div>
+   <div class="pair"><div class="lab">Parameters</div>
+    <div class="bar"><span>BERT-base</span><div class="t" style="width:100%;background:#6a4fc9"></div><span class="v">110M</span></div>
+    <div class="bar"><span>DistilBERT</span><div class="t" style="width:60%;background:#a796e3"></div><span class="v">66M</span></div></div>
+   <div class="pair"><div class="lab">CPU inference time</div>
+    <div class="bar"><span>BERT-base</span><div class="t" style="width:100%;background:#6a4fc9"></div><span class="v">668 s</span></div>
+    <div class="bar"><span>DistilBERT</span><div class="t" style="width:61.4%;background:#a796e3"></div><span class="v">410 s</span></div></div></div>
+  <div class="card"><h3 style="color:#13878f"><svg class="ic" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#13878f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Vision: the last 7 points cost 34&times; the CPU time</h3><p class="cap">ImageNet top-1 and CPU time per batch of 32 (Keras, n.d.)</p>
+   <div class="pair"><div class="lab">Top-1 accuracy</div>
+    <div class="bar"><span>MobileNetV2</span><div class="t" style="width:84.6%;background:#7cc3c8"></div><span class="v">71.3%</span></div>
+    <div class="bar"><span>EfficientNet-B0</span><div class="t" style="width:91.5%;background:#3aa3aa"></div><span class="v">77.1%</span></div>
+    <div class="bar"><span>EfficientNet-B7</span><div class="t" style="width:100%;background:#13878f"></div><span class="v">84.3%</span></div></div>
+   <div class="pair"><div class="lab">CPU time per batch</div>
+    <div class="bar"><span>MobileNetV2</span><div class="t" style="width:1.6%;background:#7cc3c8"></div><span class="v">25.9 ms</span></div>
+    <div class="bar"><span>EfficientNet-B0</span><div class="t" style="width:2.9%;background:#3aa3aa"></div><span class="v">46.0 ms</span></div>
+    <div class="bar"><span>EfficientNet-B7</span><div class="t" style="width:100%;background:#13878f"></div><span class="v">1,579 ms</span></div></div></div>
+  <div class="card"><h3 style="color:#c7791a"><svg class="ic" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c7791a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/></svg> Tabular: same accuracy, very different cost</h3><p class="cap">My German Credit benchmark, one CPU thread</p>
+   <div class="pair"><div class="lab">ROC-AUC</div>
+    <div class="bar"><span>XGBoost</span><div class="t" style="width:100%;background:#c7791a"></div><span class="v">0.787</span></div>
+    <div class="bar"><span>LightGBM</span><div class="t" style="width:99%;background:#dea25a"></div><span class="v">0.779</span></div>
+    <div class="bar"><span>Random Forest</span><div class="t" style="width:99.6%;background:#ecc48f"></div><span class="v">0.784</span></div></div>
+   <div class="pair"><div class="lab">Latency per applicant</div>
+    <div class="bar"><span>XGBoost</span><div class="t" style="width:1.2%;background:#c7791a"></div><span class="v">0.12 ms</span></div>
+    <div class="bar"><span>LightGBM</span><div class="t" style="width:2.8%;background:#dea25a"></div><span class="v">0.28 ms</span></div>
+    <div class="bar"><span>Random Forest</span><div class="t" style="width:100%;background:#ecc48f"></div><span class="v">9.98 ms</span></div></div></div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="sech"><div class="num">4</div><h2>Which Model When?</h2><span>start from the task and the constraint, then pick</span></div>
+ <div class="guide">
+  <div class="gq" style="border-color:#6a4fc9"><div class="icn"><svg class="ic" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6a4fc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div><div class="ask">Need to write, summarize, or answer open questions?</div><div class="arrow">&#8595;</div><div class="pick" style="color:#6a4fc9">Llama 3.1 8B</div><div class="why">Only generative model here. Budget for a GPU and add guardrails.</div></div>
+  <div class="gq" style="border-color:#6a4fc9"><div class="icn"><svg class="ic" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6a4fc9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div><div class="ask">Need to classify text on ordinary servers?</div><div class="arrow">&#8595;</div><div class="pick" style="color:#6a4fc9">DistilBERT</div><div class="why">97% of BERT's score with 39% less CPU time.</div></div>
+  <div class="gq" style="border-color:#13878f"><div class="icn"><svg class="ic" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#13878f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="ask">Need image recognition on a phone or camera?</div><div class="arrow">&#8595;</div><div class="pick" style="color:#13878f">MobileNetV2 or EfficientNet-B0</div><div class="why">Under 30 MB. B0 adds 5.8 points for 20 ms more.</div></div>
+  <div class="gq" style="border-color:#13878f"><div class="icn"><svg class="ic" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#13878f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="ask">Is image accuracy worth any cost, such as offline review?</div><div class="arrow">&#8595;</div><div class="pick" style="color:#13878f">EfficientNet-B7</div><div class="why">Highest top-1 here, at 61&times; the CPU time of MobileNetV2.</div></div>
+  <div class="gq" style="border-color:#c7791a"><div class="icn"><svg class="ic" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#c7791a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 4v16M15 4v16"/></svg></div><div class="ask">Need fast, auditable decisions on structured data?</div><div class="arrow">&#8595;</div><div class="pick" style="color:#c7791a">XGBoost with SHAP</div><div class="why">Smallest, fastest, and explains each decision exactly.</div></div>
+ </div>
+</section>
+
+<section class="take">
+ <div><h4><svg class="ic" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Bigger is not always better</h4><p>EfficientNet-B7 gains 7.2 points over B0 but runs 34 times slower on CPU. The right model meets the accuracy target at the lowest cost.</p></div>
+ <div><h4><svg class="ic" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 7h16"/><path d="M4 7l-2.5 6a3 3 0 0 0 5 0zM20 7l-2.5 6a3 3 0 0 0 5 0z"/></svg>Compare within a domain</h4><p>A GLUE score, an ImageNet score, and a ROC-AUC do not share a scale. Each domain needs its own yardstick.</p></div>
+ <div><h4><svg class="ic" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg>Explainability follows the data</h4><p>Tree models give exact reasons for each decision. Language and vision models need extra tools that explain only part of their behavior.</p></div>
+</section>
+</main>
+<footer>
+<b>Sources.</b> Language: Sanh et al. (2019), DistilBERT paper, GLUE dev macro score and CPU time on Intel Xeon E5-2690 v3; Hugging Face (2024), Llama 3.1 memory and MMLU; NVIDIA (n.d.), NIM benchmark for Llama-3.1-8B-Instruct on H100. Vision: Keras (n.d.), Keras Applications table, batch size 32, AMD EPYC CPU and A100 GPU. Tabular: my own benchmark on the Statlog German Credit data (1,000 applicants, 48 features) with XGBoost 3.4.1, LightGBM 4.7.0, and scikit-learn, 300 trees each; Ke et al. (2017) for LightGBM training speed; Lundberg et al. (2020) for exact SHAP on trees.<br>
+<b>Note.</b> Speed figures come from different hardware and are compared only within each domain.
+</footer>
+</div></div>
+<script>
+(function(){
+ var ig=document.querySelector('.igx-page'),fit=document.querySelector('.igx-fit');
+ function size(){var s=Math.min(1,document.documentElement.clientWidth/2560);
+  ig.style.transform='scale('+s+')';fit.style.height=(ig.offsetHeight*s)+'px';
+  ig.style.marginLeft=s<1?'0':'auto';}
+ window.addEventListener('resize',size);window.addEventListener('load',size);size();
+})();
+</script>
+</body></html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pre-Trained Model Decision Matrix | Sagar S. Alande</title>
+  <meta name="description" content="A decision matrix comparing nine pre-trained models across language, vision, and tabular data on size, accuracy, speed, interpretability, ease of integration, and energy use, with recommendations for each scenario.">
+  <meta name="theme-color" content="#05070d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css?v=20261104">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261117">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.body&&document.body.classList.add('is-ready')},1800);</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="site-nav" data-nav>
+  <a class="brand" href="index.html" aria-label="Sagar S Alande, home"><span class="brand-mark">SA</span><span class="brand-name">Sagar S Alande</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="insight.html">From Website to Insight</a>
+    <a href="artifacts.html" aria-current="page">Artifacts</a>
+    <a href="about.html">About Me</a>
+  </nav>
+  <a class="nav-cta" href="https://www.linkedin.com/in/sagar9792/" target="_blank" rel="noopener noreferrer" data-magnetic>Let's connect ↗</a>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+</header>
+
+<main id="main" class="dd-main">
+  <section class="page-hero">
+    <div class="container">
+      <a class="back-link" href="artifacts.html" data-reveal>← All artifacts</a>
+      <p class="eyebrow" data-reveal>Visual artifact · Model development</p>
+      <h1 data-split>Pre-Trained Model Decision Matrix</h1>
+    </div>
+  </section>
+<div class="dd-body">
+<div id="pm-artifact">
+  <div class="mm-header">
+    <div class="mm-badge">Visual Artifact · AIML-501 · Activity 5.4</div>
+    <h2>Choosing the Right Pre-Trained Model</h2>
+    <p>A decision matrix that compares nine pre-trained models across language, vision, and tabular data on size, accuracy, and speed, plus interpretability, ease of integration, and energy use, with a recommendation for each kind of task.</p>
+    <div class="mm-btn-row">
+      <a class="mm-btn mm-btn-primary" href="model-matrix-infographic.html">View the Decision Matrix</a>
+      <a class="mm-btn mm-btn-secondary" href="assets/projects/model-matrix.pdf" download>Download the PDF</a>
+    </div>
+  </div>
+
+  <div class="mm-stats">
+    <div class="mm-stat"><span class="mm-stat-num">9</span><span class="mm-stat-label">Pre-trained models compared</span></div>
+    <div class="mm-stat"><span class="mm-stat-num">3</span><span class="mm-stat-label">Domains: language, vision, tabular</span></div>
+    <div class="mm-stat"><span class="mm-stat-num">6</span><span class="mm-stat-label">Criteria rated for every model</span></div>
+    <div class="mm-stat"><span class="mm-stat-num">83×</span><span class="mm-stat-label">Slower, for the same accuracy</span></div>
+  </div>
+
+  <div class="mm-stack">
+    <section class="mm-card mm-hero-card">
+      <h3>Title</h3>
+      <p>Choosing the Right Pre-Trained Model · A Decision Matrix Across Domains</p>
+    </section>
+
+    <div class="mm-two">
+      <section class="mm-card">
+        <h3>Objective</h3>
+        <p>Compare pre-trained models from different domains on model size, accuracy, and speed, add the extra criteria that matter in practice (interpretability, ease of integration, and energy use), and recommend which model fits which scenario.</p>
+      </section>
+      <section class="mm-card">
+        <h3>What is it?</h3>
+        <p>A one-page decision matrix with a color-coded rating for every model and criterion, charts of the trade-off in each domain, and a "which model when" guide. An explanatory report sets out the method, the sources, and the recommendations.</p>
+      </section>
+    </div>
+
+    <!-- INFOGRAPHIC -->
+    <section class="mm-card mm-highlight-card" id="pm-info">
+      <h3>The Decision Matrix</h3>
+      <p>The matrix opens as its own page so you can read it at full size, or download it as a PDF.</p>
+      <div class="pj-shots"><figure class="pj-shot"><a href="model-matrix-infographic.html"><img src="assets/projects/model-matrix.jpg" alt="Infographic titled Choosing the Right Pre-Trained Model, with four sections: three domains and their key questions, a color-coded decision matrix of nine models on six criteria, bar charts of the trade-off in each domain, and a guide to which model to use when, ending with three takeaways" loading="lazy" width="1400" height="2691"></a><figcaption>Select the image to open the full-size decision matrix.</figcaption></figure></div>
+      <div class="mm-btn-row"><a class="mm-btn mm-btn-primary" href="model-matrix-infographic.html">Open the Decision Matrix</a><a class="mm-btn mm-btn-secondary" href="assets/projects/model-matrix.pdf" download>Download the PDF</a></div>
+    </section>
+
+    <!-- DOMAINS -->
+    <section class="mm-card">
+      <h3>Three Domains, Three Different Questions</h3>
+      <p class="mm-muted">Each domain runs from a small model to a large one, so the cost of each step up in accuracy is easy to see. Select a domain.</p>
+      <div class="mm-steps" role="tablist" aria-label="Domains" id="pm-domains"></div>
+      <div class="mm-step-panel" role="tabpanel" id="pm-domain-panel"></div>
+    </section>
+
+    <!-- CRITERIA -->
+    <section class="mm-card">
+      <h3>The Six Criteria</h3>
+      <p class="mm-muted">Every cell is rated strong, acceptable, or weak, shown in green, amber, and red with a check mark, warning sign, or cross.</p>
+      <div class="pj-grid">
+        <div class="pj-item"><h4>Model size</h4><p>Decides where a model can run. It ranges from 3.5 million parameters (MobileNetV2, 14 MB) to 8 billion (Llama 3.1 8B, 16 GB at FP16).</p></div>
+        <div class="pj-item"><h4>Accuracy</h4><p>Measured on each domain's standard benchmark: GLUE or MMLU for language, ImageNet top-1 for vision, and ROC-AUC for tabular data.</p></div>
+        <div class="pj-item"><h4>Speed</h4><p>Decides whether a model can serve users in real time. Each figure carries its test conditions, such as CPU or GPU and batch size.</p></div>
+        <div class="pj-item"><h4>Interpretability</h4><p>Shows the clearest split. Tree models give exact SHAP values for each decision; attention and saliency maps explain only part of what language and vision models do.</p></div>
+        <div class="pj-item"><h4>Ease of integration</h4><p>High for most models: one line in Keras, one Hugging Face interface, or one pip install. Llama needs a GPU serving stack and a license.</p></div>
+        <div class="pj-item"><h4>Energy and hardware</h4><p>Follows model size. Llama and EfficientNet-B7 need a GPU for real-time use, while XGBoost and LightGBM run on any CPU.</p></div>
+      </div>
+    </section>
+
+    <!-- BENCHMARK -->
+    <section class="mm-card mm-highlight-card">
+      <h3>My Own Benchmark: Same Accuracy, Very Different Cost</h3>
+      <p class="mm-muted">No public source compared the tabular models on the same data, so I measured them myself: the German Credit data from Activity 4.3 (1,000 applicants, 48 features), 300 trees each, five-fold cross-validation, and one CPU thread.</p>
+      <div class="mm-progress">
+        <div class="mm-version">
+          <div class="mm-version-tag mm-tag-before">Random Forest</div>
+          <h4>ROC-AUC 0.784 · 9.98 ms · 7,449 KB</h4>
+          <p>Simple and stable, but the largest file and the slowest prediction per applicant.</p>
+        </div>
+        <div class="mm-arrow" aria-hidden="true">→</div>
+        <div class="mm-version mm-version-after">
+          <div class="mm-version-tag mm-tag-after">XGBoost</div>
+          <h4>ROC-AUC 0.787 · 0.12 ms · 442 KB</h4>
+          <p>The same accuracy at 83 times the speed and one seventeenth of the file size, with exact SHAP reasons for every decision.</p>
+        </div>
+      </div>
+      <p class="mm-progress-note">The accuracy gap across all three tree models was only 0.008, smaller than the variation across folds. When accuracy ties, cost and explainability decide the choice.</p>
+    </section>
+
+    <!-- WHICH MODEL WHEN -->
+    <section class="mm-card">
+      <h3>Which Model When?</h3>
+      <p class="mm-muted">Start from the task and the main constraint, then pick the smallest model that meets the target.</p>
+      <div class="mm-uses">
+        <div class="mm-use"><span class="mm-use-algo">Llama 3.1 8B</span><span>To write, summarize, or answer open questions. Budget for a GPU, add guardrails, and have a person review the output.</span></div>
+        <div class="mm-use"><span class="mm-use-algo">DistilBERT</span><span>To classify text on ordinary servers. 97% of BERT's score with 39% less CPU time.</span></div>
+        <div class="mm-use"><span class="mm-use-algo">MobileNetV2 or EfficientNet-B0</span><span>For image recognition on a phone or camera. Both are under 30 MB, and B0 adds 5.8 points for 20 ms more.</span></div>
+        <div class="mm-use"><span class="mm-use-algo">EfficientNet-B7</span><span>Only for offline work where accuracy matters more than cost. It runs 34 times slower than B0 on CPU.</span></div>
+        <div class="mm-use"><span class="mm-use-algo">XGBoost with SHAP</span><span>For fast, auditable decisions on structured data, such as credit approval. Smallest, fastest, and explains each decision exactly.</span></div>
+      </div>
+    </section>
+
+    <!-- EXPLANATORY TEXT -->
+    <section class="mm-card">
+      <h3>About the Decision Matrix</h3>
+      <p>Every AI project starts with a choice of model, and that choice is a trade-off. A larger model is often more accurate, but it needs more memory, runs slower, and costs more to operate, and in fields like finance and health care it also has to give reasons a reviewer can check. The matrix compares three models in each of three domains, ordered from smallest to largest, so a reader can see how cost grows as accuracy rises. Every number comes from a primary source: the DistilBERT paper for BERT and DistilBERT, Hugging Face and NVIDIA for Llama 3.1, the Keras Applications table for the vision models, and my own benchmark for the tree models.</p>
+      <p>The key design decision was to rate accuracy and speed only within each domain. A GLUE score, an ImageNet score, and a ROC-AUC measure different things, and the speed tests used different hardware, so comparing them across domains would mislead the reader. The main finding is that bigger models gave smaller gains as they grew, and the most accurate option was rarely the most practical one. A team should name its main constraint first, such as latency, memory, or the need to explain each decision, and then pick the smallest model that meets the target.</p>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="mm-card mm-process-card">
+      <h3>Process</h3>
+      <p class="mm-muted">The work followed five steps. Select a step to see what happened in it.</p>
+      <div class="mm-steps" role="tablist" aria-label="Process steps" id="mm-steps"></div>
+      <div class="mm-step-panel" role="tabpanel" id="mm-step-panel"></div>
+    </section>
+
+    <!-- DECISIONS -->
+    <section class="mm-card">
+      <h3>Key Decisions</h3>
+      <p class="mm-muted">The judgment calls that keep the matrix honest.</p>
+      <div class="mm-accordion" id="mm-accordion"></div>
+    </section>
+
+    <!-- DESIGN -->
+    <section class="mm-card">
+      <h3>Design Choices</h3>
+      <p class="mm-muted">Each choice has one job, which is to make a trade-off easy to see and hard to misread.</p>
+      <div class="pj-grid">
+        <div class="pj-item"><h4>Domain first, then size</h4><p>Rows are grouped by domain and ordered from smallest to largest model, so cost visibly grows with accuracy.</p></div>
+        <div class="pj-item"><h4>Color plus a symbol</h4><p>Green, amber, and red always come with a check mark, warning sign, or cross, so the ratings still read in grayscale or for color-blind readers.</p></div>
+        <div class="pj-item"><h4>Numbers under every rating</h4><p>Each chip sits above the real figure and its test conditions, so a reader can check the rating rather than trust it.</p></div>
+        <div class="pj-item"><h4>Charts show the trade-off</h4><p>Paired bars put accuracy next to cost in each domain, so a 7-point gain against 34 times the CPU time is visible at a glance.</p></div>
+      </div>
+    </section>
+
+    <!-- VALUE -->
+    <section class="mm-card mm-value-card">
+      <h3>Value</h3>
+      <p>This artifact shows that I can compare models on evidence rather than reputation, measure what the published sources do not cover, and turn the result into a clear recommendation.</p>
+      <p>The same habits matter in financial services, where decisions run on structured data, need fast answers in volatile markets, and must be explained to clients and auditors.</p>
+      <div class="mm-uses">
+        <div class="mm-use"><span class="mm-use-algo">Name the constraint</span><span>Start from latency, memory, or the need to explain, not from the biggest model</span></div>
+        <div class="mm-use"><span class="mm-use-algo">Compare like with like</span><span>Rate accuracy and speed within a domain and label every test condition</span></div>
+        <div class="mm-use"><span class="mm-use-algo">Measure the gaps</span><span>Run your own benchmark when no source covers your data</span></div>
+        <div class="mm-use"><span class="mm-use-algo">Count the full cost</span><span>Accuracy alone hides the cost of running the model</span></div>
+      </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section class="mm-card mm-reflection-card">
+      <h3>Reflection · What I Learned</h3>
+      <p>The biggest challenge was that the numbers did not line up. Each source used different hardware, batch sizes, and metrics, so I rated within each domain and labeled the test conditions on every speed figure. Running my own tabular benchmark taught me more than any table I read.</p>
+      <div class="mm-tabs" role="tablist" aria-label="Reflection" id="pm-reftabs">
+        <button type="button" class="mm-tab" role="tab" id="mm-tab-learn" aria-controls="mm-panel-learn" aria-selected="true">Key Learnings</button>
+        <button type="button" class="mm-tab" role="tab" id="mm-tab-skills" aria-controls="mm-panel-skills" aria-selected="false" tabindex="-1">Key Skills Developed</button>
+        <button type="button" class="mm-tab" role="tab" id="mm-tab-links" aria-controls="mm-panel-links" aria-selected="false" tabindex="-1">Course Connections</button>
+      </div>
+      <div class="mm-tab-panel" role="tabpanel" id="mm-panel-learn" aria-labelledby="mm-tab-learn">
+        <ul>
+          <li>Bigger is not always better. EfficientNet-B7 gains 7.2 points over B0 but runs 34 times slower on CPU.</li>
+          <li>Benchmarks from different domains do not share a scale, so each domain needs its own yardstick.</li>
+          <li>Explainability follows the data type. Tree models explain each decision exactly; language and vision models need extra tools that explain only part of their behavior.</li>
+          <li>Tree models remain the state of the art on medium-sized tabular data, though pre-trained tabular models such as TabPFN are worth testing on small data.</li>
+        </ul>
+      </div>
+      <div class="mm-tab-panel" role="tabpanel" id="mm-panel-skills" aria-labelledby="mm-tab-skills" hidden>
+        <ul>
+          <li><strong>Benchmarking.</strong> Timing and scoring three tree models with cross-validation on one CPU thread.</li>
+          <li><strong>Source discipline.</strong> Taking every number from a primary source and leaving out models without published sizes.</li>
+          <li><strong>Fair comparison.</strong> Rating within domains and labeling the hardware and batch size behind each figure.</li>
+          <li><strong>Information design.</strong> A color-and-symbol rating scale, paired bar charts, and a task-first selection guide.</li>
+        </ul>
+      </div>
+      <div class="mm-tab-panel" role="tabpanel" id="mm-panel-links" aria-labelledby="mm-tab-links" hidden>
+        <ul>
+          <li><strong>Credit risk model (Activity 4.3).</strong> There, accuracy alone hid the real cost of errors. Here, accuracy alone hides the cost of running the model.</li>
+          <li><strong><a href="xai.html">Explainable AI (Activity 4.4)</a>.</strong> The interpretability column shows why tree models remain the safer choice when decisions need clear reasons.</li>
+          <li><strong>Margin work at State Street.</strong> Decisions on structured data that must be fast and explainable suit a gradient-boosted tree with SHAP, while a model like Llama fits a different task, such as summarizing counterparty news for a person to review.</li>
+        </ul>
+      </div>
+      <p class="mm-quote">“The best model is the one that meets the accuracy target at the lowest cost, and that cost looks different in every domain.”</p>
+    </section>
+
+    <section class="mm-card lt-refs">
+      <h3>References</h3>
+      <p>Grinsztajn, L., Oyallon, E., &amp; Varoquaux, G. (2022). Why do tree-based models still outperform deep learning on typical tabular data? In <em>Advances in Neural Information Processing Systems</em> (Vol. 35). Curran Associates. https://doi.org/10.48550/arXiv.2207.08815</p>
+      <p>Hollmann, N., Müller, S., Purucker, L., Krishnakumar, A., Körfer, M., Hoo, S. B., Schirrmeister, R. T., &amp; Hutter, F. (2025). Accurate predictions on small data with a tabular foundation model. <em>Nature</em>, <em>637</em>(8045), 319–326. https://doi.org/10.1038/s41586-024-08328-6</p>
+      <p>Hugging Face. (2024, July 23). <em>Llama 3.1: 405B, 70B and 8B with multilinguality and long context</em>. https://huggingface.co/blog/llama31</p>
+      <p>Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., &amp; Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. In <em>Advances in Neural Information Processing Systems</em> (Vol. 30, pp. 3146–3154). Curran Associates.</p>
+      <p>Keras. (n.d.). <em>Keras applications</em>. Retrieved December 3, 2026, from https://keras.io/api/applications/</p>
+      <p>Lundberg, S. M., Erion, G., Chen, H., DeGrave, A., Prutkin, J. M., Nair, B., Katz, R., Himmelfarb, J., Bansal, N., &amp; Lee, S.-I. (2020). From local explanations to global understanding with explainable AI for trees. <em>Nature Machine Intelligence</em>, <em>2</em>(1), 56–67. https://doi.org/10.1038/s42256-019-0138-9</p>
+      <p>NVIDIA. (n.d.). <em>Performance. NVIDIA NIM LLM benchmarking guide</em>. Retrieved December 3, 2026, from https://docs.nvidia.com/nim/benchmarking/llm/latest/performance.html</p>
+      <p>Sanh, V., Debut, L., Chaumond, J., &amp; Wolf, T. (2019). <em>DistilBERT, a distilled version of BERT: Smaller, faster, cheaper and lighter</em> (arXiv:1910.01108). arXiv. https://doi.org/10.48550/arXiv.1910.01108</p>
+    </section>
+  </div>
+</div>
+</div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <p class="eyebrow" data-reveal>Get in touch</p>
+      <h2 data-split>Turning complex data into <span class="grad-text">decisions.</span></h2>
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/sagar9792/" target="_blank" rel="noopener noreferrer" data-magnetic data-reveal>Connect on LinkedIn <span class="arrow">↗</span></a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sagar S. Alande</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a><a href="insight.html">From Website to Insight</a><a href="artifacts.html">Artifacts</a><a href="about.html">About Me</a>
+      </nav>
+      <button class="to-top" type="button" data-top>Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="page-curtain" aria-hidden="true"></div>
+<script src="assets/js/motion.js?v=20261104"></script>
+<script>
+(function(){
+  function el(id){ return document.getElementById(id); }
+  function tabs(rootId, panelId, items, label){
+    var root = el(rootId);
+    items.forEach(function(p, i){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'mm-step'; b.setAttribute('role','tab');
+      b.innerHTML = '<span>' + label + ' ' + (i + 1) + '</span>' + p[0];
+      b.addEventListener('click', function(){ show(i); });
+      root.appendChild(b);
+    });
+    function show(i){
+      root.querySelectorAll('.mm-step').forEach(function(b, j){ b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
+      el(panelId).innerHTML = '<p>' + items[i][1] + '</p>';
+    }
+    show(0);
+  }
+
+  /* ---------- Domains ---------- */
+  tabs('pm-domains', 'pm-domain-panel', [
+    ['Language and generative AI', '<strong>Can it understand or generate text well enough, and can we afford to run it?</strong> Llama 3.1 8B is the only generative model here (8B parameters, MMLU 66.7, 214.6 tokens per second on one H100 GPU), so it suits summarizing and drafting, with a GPU budget, guardrails, and human review. DistilBERT keeps 97% of BERT-base\'s GLUE score (77.0 against 79.5) with 40% fewer parameters and 39% less CPU time, which makes it the pick for text classification on ordinary servers.'],
+    ['Computer vision', '<strong>How much accuracy do we gain for each extra millisecond and megabyte?</strong> ImageNet top-1 runs from 71.3% for MobileNetV2 (14 MB) to 84.3% for EfficientNet-B7 (256 MB), but B7 takes 1,578.9 ms per batch on CPU, 61 times longer than MobileNetV2. EfficientNet-B0 (77.1%, 29 MB) beats ResNet-50 with one fifth of the parameters, so it is the default; MobileNetV2 suits phones and cameras, and B7 only offline work.'],
+    ['Tabular data', '<strong>Which model is fast, small, and easy to explain to an auditor?</strong> In my German Credit benchmark, XGBoost, LightGBM, and Random Forest tied on accuracy (ROC-AUC 0.779 to 0.787). XGBoost was the smallest and fastest at 0.12 ms per applicant, LightGBM trains up to 20 times faster on very large data, and Random Forest was 17 times larger than XGBoost. All three give exact SHAP reasons for each decision.']
+  ], 'Domain');
+
+  /* ---------- Process ---------- */
+  tabs('mm-steps', 'mm-step-panel', [
+    ['Select', 'I chose three models per domain, running from small to large. I left out GPT and Gemini because their makers do not publish parameter counts or memory needs, so the size column could not be filled in honestly.'],
+    ['Source', 'I took every number from a primary source: the DistilBERT paper for BERT and DistilBERT on the same CPU, Hugging Face and NVIDIA for Llama 3.1, and the Keras Applications table for all three vision models on the same hardware.'],
+    ['Measure', 'No public source reports size and speed for the tabular models on the same data, so I trained XGBoost, LightGBM, and Random Forest with 300 trees each on the German Credit data, scored them with five-fold cross-validation, and timed predictions on one CPU thread.'],
+    ['Rate', 'I rated each model on six criteria as strong, acceptable, or weak, comparing accuracy and speed only against models in the same domain.'],
+    ['Recommend', 'I charted the trade-off in each domain, wrote a "which model when" guide, and explained the method and recommendations in an APA report.']
+  ], 'Step');
+
+  /* ---------- Key decisions ---------- */
+  var CONS = [
+    ['Compare only within a domain', 'GLUE, ImageNet, and ROC-AUC measure different things, and the speed tests ran on different hardware. Rating across domains would suggest comparisons the numbers do not support, so every rating is relative to models in the same domain.'],
+    ['Leave out models without published sizes', 'GPT and Gemini are widely used, but their makers do not publish parameter counts or memory needs. Llama 3.1 8B has open weights and published figures, so it represents generative AI instead.'],
+    ['Rate Llama\'s accuracy amber, not green', 'Llama 3.1 8B scored 66.7 on MMLU, a knowledge test across 57 subjects. MMLU and GLUE measure different tasks, and a green rating would imply a comparison with BERT that the numbers do not support.'],
+    ['Measure the tabular models myself', 'No source compared the three tree models on the same data, so I ran my own benchmark on the Activity 4.3 data. It showed the accuracy gap was smaller than the variation across folds, and the real differences were size and speed.'],
+    ['Label every test condition', 'Each speed figure carries its hardware and batch size, such as one H100 GPU, a batch of 32, or one CPU thread, so a reader never compares two numbers that were measured differently.']
+  ];
+  el('mm-accordion').innerHTML = CONS.map(function(c, i){
+    return '<details class="mm-acc"' + (i ? '' : ' open') + '><summary><span class="mm-acc-num">' + (i + 1) + '</span>' + c[0] + '</summary><div class="mm-acc-body"><p>' + c[1] + '</p></div></details>';
+  }).join('');
+
+  /* ---------- Reflection tabs ---------- */
+  var ts = el('pm-reftabs').querySelectorAll('.mm-tab');
+  ts.forEach(function(t, i){
+    t.addEventListener('click', function(){
+      ts.forEach(function(x, j){
+        x.setAttribute('aria-selected', j === i ? 'true' : 'false'); x.tabIndex = j === i ? 0 : -1;
+        el(x.getAttribute('aria-controls')).hidden = j !== i;
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

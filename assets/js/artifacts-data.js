@@ -3,6 +3,39 @@
    a section can be plain text, a list of paragraphs, or a list of [label, text] pairs. */
 window.ARTIFACTS = [
   {
+    title: `Pre-Trained Model Decision Matrix`,
+    fullTitle: `Choosing the Right Pre-Trained Model: A Decision Matrix Across Language, Vision, and Tabular Data`,
+    label: `MODEL DEVELOPMENT`, emoji: `⚖️🧮`,
+    accent: `#3e63c9`, dark: `#14213d`,
+    blurb: `A decision matrix comparing nine pre-trained models across language, vision, and tabular data on size, accuracy, speed, interpretability, integration, and energy, with a guide to which model fits which task.`,
+    intro: `This artifact compares nine pre-trained models across three domains and recommends which model fits which scenario. It was developed for AIML-501 Model Development and is a one-page decision matrix with an explanatory APA report. Every number comes from a primary source, and the tabular results come from my own benchmark.`,
+    objective: `Compare pre-trained models from different domains on model size, accuracy, and speed, add interpretability, ease of integration, and energy use as further criteria, and recommend the best model for each kind of task.`,
+    process: [
+      `This was an individual assignment. I chose three models per domain, from small to large: Llama 3.1 8B, BERT-base, and DistilBERT for language; MobileNetV2, EfficientNet-B0, and EfficientNet-B7 for vision; and XGBoost, LightGBM, and Random Forest for tabular data. I left out GPT and Gemini because their makers do not publish their sizes.`,
+      `I took the language and vision figures from primary sources (Sanh et al., Hugging Face, NVIDIA, and the Keras Applications table). No source compared the tree models on the same data, so I benchmarked them myself on the Activity 4.3 German Credit data with five-fold cross-validation on one CPU thread.`,
+      `I rated every model on six criteria in green, amber, and red, comparing accuracy and speed only within each domain, then charted the trade-off in each domain and wrote a "which model when" guide.`
+    ],
+    tools: [`Infographic (HTML and CSS)`, `Python`, `XGBoost`, `LightGBM`, `scikit-learn`, `Research papers and benchmarks`, `APA 7th edition`],
+    value: [
+      [`Unique Value`, `This artifact compares models on evidence rather than reputation. It labels the test conditions behind every figure, refuses comparisons across domains that the numbers do not support, and fills the gap in published data with my own benchmark.`],
+      [`Relevance`, `In financial services, decisions on structured data must be fast and explainable to clients and auditors. The benchmark shows why a gradient-boosted tree with SHAP fits that job: the same accuracy as Random Forest at 83 times the speed.`]
+    ],
+    audience: [
+      [`Adaptations Made`, `The matrix is built for a decision maker, not a researcher. Ratings use color plus a symbol, each rating sits above the real figure, and a "which model when" guide starts from the task rather than the model.`],
+      [`Relevance`, `A manager can pick a model from the guide in seconds, while a technical reader can check every rating against its source and test conditions.`]
+    ],
+    reflection: [
+      [`Significance`, `I selected this artifact because it changed how I start a project: name the main constraint first, then pick the smallest model that meets the target.`],
+      [`Lessons Learned`, `Bigger models gave smaller gains as they grew. EfficientNet-B7 gains 7.2 points over B0 but runs 34 times slower, and Random Forest matched XGBoost on accuracy while running 83 times slower per applicant. Accuracy alone hides the cost of running the model.`]
+    ],
+    references: `Sanh, V., et al. (2019). DistilBERT. · Hugging Face. (2024). Llama 3.1. · NVIDIA. (n.d.). NIM LLM benchmarking guide. · Keras. (n.d.). Keras applications. · Ke, G., et al. (2017). LightGBM. · Lundberg, S. M., et al. (2020). Explainable AI for trees. · Grinsztajn, L., et al. (2022). Why tree-based models still outperform deep learning on tabular data. · Hollmann, N., et al. (2025). TabPFN.`,
+    links: [
+      [`🔍 Dive Deep →`, `model-matrix.html`],
+      [`🖼️ View the Decision Matrix →`, `model-matrix-infographic.html`],
+      [`📄 Download the PDF →`, `assets/projects/model-matrix.pdf`]
+    ]
+  },
+  {
     title: `Explainable AI`,
     fullTitle: `Opening the Black Box: Explainable AI for GPT, Claude, Gemini, and LLaMA, and How Validation Builds Trust`,
     label: `MODEL DEVELOPMENT`, emoji: `🔍🧠`,
